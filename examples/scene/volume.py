@@ -36,7 +36,7 @@ import numpy as np
 
 from vispy import app, scene, io
 from vispy.color import get_colormaps, BaseColormap
-from vispy.visuals.transforms import STTransform
+from vispy.visuals.transforms import STTransform, MatrixTransform
 
 # Read volume
 vol1 = np.load(io.load_data_file('volume/stent.npz'))['arr_0']
@@ -113,7 +113,7 @@ def on_mouse_move(event):
             axis.transform.rotate(view.camera.elevation, (1, 0, 0))
 
         if view.camera is cam3: #arcball
-            pass
+            axis.transform *= MatrixTransform(np.linalg.inv(view.camera._get_rotation_tr()))
 
         axis.transform.scale((50, 50, 0.001))
         axis.transform.translate((50., 50.))
