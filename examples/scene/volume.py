@@ -102,10 +102,14 @@ interp = next(interp_methods)
 def on_mouse_move(event):
     if event.button == 1 and event.is_dragging:
         axis.transform.reset()
+        if view.camera is cam1: # Flycamera
+            pass
+        if view.camera is cam2: #turntable
+            axis.transform.rotate(view.camera.azimuth, (0, 1, 0))
+            axis.transform.rotate(view.camera.elevation, (1, 0, 0))
 
-        axis.transform.rotate(cam2.roll, (0, 0, 1))
-        axis.transform.rotate(cam2.elevation, (1, 0, 0))
-        axis.transform.rotate(cam2.azimuth, (0, 1, 0))
+        if view.camera is cam3: #arcball
+            pass
 
         axis.transform.scale((50, 50, 0.001))
         axis.transform.translate((50., 50.))
@@ -120,10 +124,6 @@ def on_key_press(event):
         cam_toggle = {cam1: cam2, cam2: cam3, cam3: cam1}
         view.camera = cam_toggle.get(view.camera, cam2)
         print(view.camera.name + ' camera')
-        if view.camera is cam2:
-            axis.visible = True
-        else:
-            axis.visible = False
     elif event.text == '2':
         methods = ['mip', 'translucent', 'iso', 'additive']
         method = methods[(methods.index(volume1.method) + 1) % 4]
