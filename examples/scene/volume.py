@@ -96,16 +96,10 @@ translucent_cmap = next(translucent_cmaps)
 interp_methods = cycle(volume1.interpolation_methods)
 interp = next(interp_methods)
 
-def align_view_axis_to_scene():
-    # align the view axis, (Y down, X, right) with the scene axis at the default camera orientations
-    axis.transform.rotate(90, (1,0,0))
-
 # Implement axis connection with cam2
 @canvas.events.mouse_move.connect
 def on_mouse_move(event):
     if event.button == 1 and event.is_dragging:
-        axis.transform.reset()
-        align_view_axis_to_scene()
         if view.camera is cam1: # Flycamera
             axis.transform.reset()
             axis.transform.rotate(180,(1,0,0))
@@ -113,10 +107,18 @@ def on_mouse_move(event):
 
 
         if view.camera is cam2: #turntable
+            axis.transform.reset()
+            # align the view axis, (Y down, X, right) with the scene axis at the default camera orientations
+            axis.transform.rotate(90,(1,0,0))
+            # rotate method applies the specified rotation ontop of any transform already applied
             axis.transform.rotate(view.camera.azimuth, (0, 1, 0))
             axis.transform.rotate(view.camera.elevation, (1, 0, 0))
 
         if view.camera is cam3: #arcball
+            axis.transform.reset()
+            # align the view axis, (Y down, X, right) with the scene axis at the default camera orientations
+            axis.transform.rotate(90,(1,0,0))
+            # Already applied rotation to align axes, so apply MatrixTransform ontop of that
             axis.transform *= MatrixTransform(np.linalg.inv(view.camera._get_rotation_tr()))
 
         axis.transform.scale((50, 50, 0.001))
