@@ -107,7 +107,11 @@ def on_mouse_move(event):
         axis.transform.reset()
         align_view_axis_to_scene()
         if view.camera is cam1: # Flycamera
-            pass
+            axis.transform.reset()
+            axis.transform.rotate(180,(1,0,0))
+            axis.transform *= MatrixTransform(view.camera.rotation.inverse().get_matrix())
+
+
         if view.camera is cam2: #turntable
             axis.transform.rotate(view.camera.azimuth, (0, 1, 0))
             axis.transform.rotate(view.camera.elevation, (1, 0, 0))
