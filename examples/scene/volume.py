@@ -96,12 +96,16 @@ translucent_cmap = next(translucent_cmaps)
 interp_methods = cycle(volume1.interpolation_methods)
 interp = next(interp_methods)
 
+def align_view_axis_to_scene():
+    # align the view axis, (Y down, X, right) with the scene axis at the default camera orientations
+    axis.transform.rotate(90, (1,0,0))
 
 # Implement axis connection with cam2
 @canvas.events.mouse_move.connect
 def on_mouse_move(event):
     if event.button == 1 and event.is_dragging:
         axis.transform.reset()
+        align_view_axis_to_scene()
         if view.camera is cam1: # Flycamera
             pass
         if view.camera is cam2: #turntable
